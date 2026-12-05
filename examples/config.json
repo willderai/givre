@@ -1,0 +1,11 @@
+{
+  "$comment": "Copy this file to the repo root under the default config name (see README.md). Paths are relative to the copied file. As it is, it walks the bundled fixture site (npm run fixture); for your site, set target to your staging URL, plan to your plan file, and list any other hosts in allowHosts.",
+  "target": "http://127.0.0.1:4173/",
+  "allowHosts": [],
+  "plan": "examples/fixture/plan.json",
+  "stateDir": "state",
+  "controls": "controls.json",
+  "reproduceRuns": 2,
+  "blockRequests": ["/analytics"],
+  "fillDomain": "example.com"
+}

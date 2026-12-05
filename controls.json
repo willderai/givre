@@ -1,0 +1,14 @@
+{
+  "$comment": "Read before every scheduled run. paused: true (or an ISO time) stops every run. runsPerDay caps each role's runs per UTC day. maxMinutes stops a session that runs long. models: leave empty for your Claude Code default. leanTools: per role, a short built-in tool list passed as claude --tools (it must include Bash; the roles only run their own node commands); empty keeps the default tool set.",
+  "paused": false,
+  "runsPerDay": 6,
+  "maxMinutes": 20,
+  "models": {
+    "tester": "",
+    "reproducer": ""
+  },
+  "leanTools": {
+    "tester": [],
+    "reproducer": []
+  }
+}

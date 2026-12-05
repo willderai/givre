@@ -1,0 +1,23 @@
+{
+  "name": "givre",
+  "version": "0.1.0",
+  "description": "A tester walks a staging site from a plan built from your decisions and past bugs; a reproducer re-runs every failure before it is filed on a local board.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "test-report": "bin/test-report.mjs",
+    "test-report-browse": "bin/browse.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "demo": "node bin/test-report.mjs demo --out out/demo",
+    "fixture": "node fixtures/server.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.61.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

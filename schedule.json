@@ -1,0 +1,11 @@
+{
+  "$comment": "When each role wakes, as cron lines. Each wake asks the gate first; most reproducer wakes end there when nothing is reported. Install the lines yourself (crontab -e or your scheduler).",
+  "roles": {
+    "tester": {
+      "cron": "15 */6 * * *"
+    },
+    "reproducer": {
+      "cron": "45 * * * *"
+    }
+  }
+}

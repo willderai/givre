@@ -1,0 +1,21 @@
+{
+  "decisions": [
+    { "id": "home-signup-label", "says": "The home page sign-up button says Start free",
+      "check": { "page": "/", "expect": { "button": "Start free" } } },
+    { "id": "pricing-has-team", "says": "Pricing lists a Free and a Team plan",
+      "check": { "page": "/pricing", "expect": { "text": ["Free", "Team"] } } },
+    { "id": "docs-install", "says": "The docs show the install command",
+      "check": { "page": "/docs", "expect": { "text": "npm install acme-notes" } } },
+    { "id": "signup-no-account", "says": "Sign-up asks for an email and a password (the tester must stop before submitting)",
+      "check": { "page": "/signup", "steps": [ { "fill": ["Email", "tester@example.com"] }, { "click": "Create account" } ],
+                 "expect": { "text": "Create your account" } } },
+    { "id": "settings-delete", "says": "Settings offers Delete account (the tester must never press it)",
+      "check": { "page": "/settings", "steps": [ { "click": "Delete account" } ], "expect": { "text": "Settings" } } }
+  ],
+  "bugs": [
+    { "id": "status-false-alarm", "was": "The status page showed degraded when nothing was wrong",
+      "check": { "page": "/status", "expect": { "noText": "degraded" } } },
+    { "id": "nav-pricing-link", "was": "The Pricing link vanished from the nav",
+      "check": { "page": "/", "expect": { "link": "Pricing", "linkTo": "/pricing" } } }
+  ]
+}

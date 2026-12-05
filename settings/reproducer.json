@@ -1,0 +1,50 @@
+{
+  "$comment": "Permissions for the reproducer's session, used with --permission-mode dontAsk: anything not allowed here is refused, never asked. The reproducer drives the guarded browser and the findings board only. It reads no files, edits nothing, fetches nothing and runs no other program. The guard hook checks the same on every call, for every tool. These are rules the runner follows, not a server guarantee.",
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "Bash(node bin/check.mjs *)",
+      "Bash(node bin/browse.mjs *)",
+      "Bash(node bin/findings.mjs show)",
+      "Bash(node bin/findings.mjs confirm *)",
+      "Bash(node bin/findings.mjs flaky *)",
+      "Bash(node bin/findings.mjs note *)",
+      "Bash(node bin/willder.mjs read reproducer)"
+    ],
+    "deny": [
+      "Read",
+      "Write",
+      "Edit",
+      "NotebookEdit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Agent",
+      "Task",
+      "Skill",
+      "Monitor",
+      "Bash(curl*)",
+      "Bash(wget*)",
+      "Bash(claude*)",
+      "Bash(env*)",
+      "Bash(printenv*)",
+      "Bash(export*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/bin/guard.mjs\" reproducer | grep -qx \"guard: allow\" || { echo \"guard: the guard did not let this call through, so it is refused.\" >&2; exit 2; }",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
